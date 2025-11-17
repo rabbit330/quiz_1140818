@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -31,6 +33,9 @@ public class QuizService {
 
 	// 讓Json跟物件(Object)之間互轉的方法，要寫在try catch中
 	private ObjectMapper mapper = new ObjectMapper();
+
+	// import library: org.slf4j.Logger
+	private Logger logger = LoggerFactory.getLogger(getClass());
 
 	@Autowired
 	private QuizDao quizDao;
@@ -90,6 +95,7 @@ public class QuizService {
 			}
 			// 新增問題(question)
 		} catch (Exception e) {
+			logger.error(e.getMessage());
 			throw e;
 		}
 		return new BasicRes(ResCodeMessage.SUCCESS.getCode(), //
@@ -235,7 +241,7 @@ public class QuizService {
 		if (endDate == null) {
 			endDate = LocalDate.of(2999, 12, 31);
 		}
-		if(getPublish) {// isPublish 等同於 Publish == true
+		if (getPublish) {// isPublish 等同於 Publish == true
 			return new QuizListRes(ResCodeMessage.SUCCESS.getCode(), //
 					ResCodeMessage.SUCCESS.getMessage(), //
 					quizDao.getPublishedSearch(title, startDate, endDate));
